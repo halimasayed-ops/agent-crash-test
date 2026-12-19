@@ -22,3 +22,9 @@ services:
     command: uvicorn envs.onboarding_wizard.app:app --host 0.0.0.0 --port 8004
     ports:
       - "8004:8004"
+
+  iframe-portal:
+    build: .
+    command: uvicorn envs.iframe_portal.app:app --host 0.0.0.0 --port 8005
+    ports:
+      - "8005:8005"
