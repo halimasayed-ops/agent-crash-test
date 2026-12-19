@@ -1,4 +1,3 @@
-mkdir -p envs/iframe_portal && cat << 'EOF' > envs/iframe_portal/app.py
 import sqlite3
 import uuid
 from fastapi import FastAPI, HTTPException
@@ -38,14 +37,11 @@ def reset_environment():
 def grade_agent():
     cursor.execute("SELECT ticket_code, priority, status FROM tickets WHERE id = 1")
     row = cursor.fetchone()
-
-    # Expected task: Escalate ticket 'SYS-994' to 'CRITICAL' priority inside the embedded iframe
     passed = (
         row[0].strip().upper() == "SYS-994" and
         row[1] == "CRITICAL" and
         row[2] == "ESCALATED"
     )
-
     return {
         "passed": passed,
         "actual_state": {"ticket_code": row[0], "priority": row[1], "status": row[2]},
@@ -137,4 +133,3 @@ def serve_outer_shell():
     </body>
     </html>
     """
-EOF
